@@ -1,4 +1,4 @@
-tain-model:
+train-model:
 	@python3 app.py -app TrainModel -r "01:00"
 
 main:

@@ -40,8 +40,10 @@ class TrainModel:
             ) as connection:
                 with connection.cursor() as cursor:
                     # Consulta SQL
-                    cursor.execute('SELECT x, y FROM "Dataset";')
-                    rows = cursor.fetchall()  # devuelve una lista de tuplas [(x1,y1),(x2,y2),...]
+                    cursor.execute('SELECT * FROM predict_songs_client;') #--------------
+                    rows = cursor.fetchall() #--------------
+                    # cursor.execute('SELECT x, y FROM "Dataset";')
+                    # rows = cursor.fetchall()  # devuelve una lista de tuplas [(x1,y1),(x2,y2),...]
                     
                     print(f"Filas recuperadas: {len(rows)}")
 
@@ -57,11 +59,17 @@ class TrainModel:
             
 
         # Convertir la lista de tuplas a un array de NumPy
-        data_array = np.array(rows)  # shape (num_filas, 2)
+        # data_array = np.array(rows)  # shape (num_filas, 2)
 
         # Separar columnas
-        x = data_array[:, 0].reshape(-1, 1)  # 100 x 1
-        y = data_array[:, 1].reshape(-1, 1)  # 100 x 1
+        # x = data_array[:, 0].reshape(-1, 1)  # 100 x 1
+        # y = data_array[:, 1].reshape(-1, 1)  # 100 x 1
+        data_array = np.array(rows)  # shape (num_filas, 2) 
+        data_array = np.delete(data_array, [1,2,5], axis=1)
+        # Separar columnas
+        x = data_array[:, :3]
+        x = np.array(x, dtype=float)
+        y = data_array[:, -1]
 
         #dividir en entranamiento y prueba
         x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=42)
